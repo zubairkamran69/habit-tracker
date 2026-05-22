@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Streaks — Habit Tracker</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<div id="app">
+  <header class="header">
+    <h1>Streaks</h1>
+    <p class="header-sub">Weekly Habit Tracker</p>
+  </header>
+
+  <!-- Week navigation -->
+  <nav class="week-nav" aria-label="Week navigation">
+    <button class="btn" id="btn-prev" aria-label="Previous week">← Prev</button>
+    <span class="week-label" id="week-label" aria-live="polite"></span>
+    <button class="btn btn-today" id="btn-today">This Week</button>
+    <button class="btn" id="btn-next" aria-label="Next week">Next →</button>
+  </nav>
+
+  <!-- Grid container -->
+  <div class="grid-wrapper" role="region" aria-label="Habit tracking grid">
+    <div class="grid" id="grid">
+      <!-- Rendered by JS -->
+    </div>
+  </div>
+
+  <!-- Add habit form -->
+  <form class="add-form" id="add-form" aria-label="Add a new habit">
+    <label for="add-input" class="sr-only">New habit name</label>
+    <input
+      type="text"
+      id="add-input"
+      class="add-input"
+      placeholder="Add a habit — e.g. Read 30 min, Exercise…"
+      maxlength="60"
+      autocomplete="off"
+    />
+    <button type="submit" class="btn-add">+ Add Habit</button>
+  </form>
+
+  <!-- Empty state (shown when no habits) -->
+  <div class="empty-state" id="empty-state" aria-hidden="true">
+    <span class="empty-glyph" aria-hidden="true">◎</span>
+    <h2>No habits yet</h2>
+    <p>Add your first habit above to start building streaks.<br/>Small daily actions, compounded over time.</p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
